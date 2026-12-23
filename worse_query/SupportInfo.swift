@@ -65,6 +65,7 @@ enum SupportInfo {
         SupportedRelease(version: "iOS 26.5", build: "23F77", notes: "iOS 26 only", releaseDate: "May 11, 2026", partial: true),
         SupportedRelease(version: "iOS 26.5.2", build: "23F84", notes: "iOS 26 only", releaseDate: "June 29, 2026", partial: true),
         SupportedRelease(version: "iOS 26.6", build: "23G71", notes: "iOS 26 only", releaseDate: "July 27, 2026", partial: true),
+        SupportedRelease(version: "iOS 26.6.1 RC", build: "23G82", notes: "Experimental RC - unverified", releaseDate: "August 10, 2026", partial: true),
         SupportedRelease(version: "iOS 26.6.1", build: "23G83", notes: "iOS 26 only", releaseDate: "August 17, 2026", partial: true),
         SupportedRelease(version: "iOS 26.6.2", build: "23G90", notes: "iOS 26 only", releaseDate: "September 8, 2026", partial: true),
         SupportedRelease(version: "iOS 26.7.2", build: "23H128", notes: "Final Release (Security)", releaseDate: "October 26, 2026", partial: true),

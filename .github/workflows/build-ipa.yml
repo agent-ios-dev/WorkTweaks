@@ -1,14 +1,14 @@
-name: Build IPA
+name: Build WorkTweaks 301 RC test
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [codex/full-liquid-glass-23g82]
 
 jobs:
   build:
     name: Build unsigned IPA
-    runs-on: macos-26
+    runs-on: macos-26-intel
 
     steps:
       - name: Checkout
@@ -21,7 +21,7 @@ jobs:
           # Download the device slice (pinned to aircard-ios 40640c4d)
           # so the pbxproj's AirliftFFI.xcframework reference resolves.
           mkdir -p worse_query/AirliftFFI.xcframework/ios-arm64
-          curl -sL -o worse_query/AirliftFFI.xcframework/ios-arm64/libairlift_ffi.a \
+          curl --fail --retry 3 -sL -o worse_query/AirliftFFI.xcframework/ios-arm64/libairlift_ffi.a \
             "https://raw.githubusercontent.com/adnan120hz/aircard-ios/40640c4d827aeab8d798285b57d24fcf6be070d0/AirliftFFI.xcframework/ios-arm64/libairlift_ffi.a"
           ls -lh worse_query/AirliftFFI.xcframework/ios-arm64/libairlift_ffi.a
 
@@ -66,6 +66,8 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
+            PRODUCT_BUNDLE_IDENTIFIER=dev.worktweaks.test301rc23g82 \
+            INFOPLIST_KEY_CFBundleDisplayName="WorkTweaks 301 RC" \
             build
 
 
@@ -115,15 +117,20 @@ jobs:
             exit 1
           fi
           echo "Packaging $APP_PATH"
-          rm -rf Payload WorkTweaks-unsigned.ipa
+          rm -rf Payload WorkTweaks-301-23G82-unsigned.ipa
           mkdir Payload
           cp -R "$APP_PATH" Payload/
-          zip -qry WorkTweaks-unsigned.ipa Payload
-          ls -lh WorkTweaks-unsigned.ipa
+          zip -qry WorkTweaks-301-23G82-unsigned.ipa Payload
+          ls -lh WorkTweaks-301-23G82-unsigned.ipa
+          unzip -tq WorkTweaks-301-23G82-unsigned.ipa
+          shasum -a 256 WorkTweaks-301-23G82-unsigned.ipa
+          file "$APP_PATH/worse_query"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP_PATH/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :MinimumOSVersion" "$APP_PATH/Info.plist"
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: WorkTweaks-unsigned-ipa
-          path: WorkTweaks-unsigned.ipa
+          name: WorkTweaks-301-23G82-unsigned-ipa
+          path: WorkTweaks-301-23G82-unsigned.ipa
           if-no-files-found: error
